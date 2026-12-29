@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - SnapFolio Bootstrap Template</title>
+  <title>Anurag Rasal PortFolio</title>
   <meta name="description" content="">
   <meta name="keywords" content="">
 
@@ -27,7 +27,11 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
+
+
 </head>
+
+
 
 <body class="index-page">
 
@@ -150,7 +154,7 @@
             <div class="about-content">
               <div class="section-header">
                 <span class="badge-text">Get to Know Me</span>
-                <h2>A Little About Myselfs</h2>
+                <h2>A Little About Myself</h2>
               </div>
 
               <div class="description">
@@ -395,7 +399,7 @@
 
               <h3 class="mt-4">Contact Information</h3>
               <ul class="contact-info list-unstyled">
-                <li><i class="bi bi-geo-alt"></i> 40 Urlich Avenue, Melville, Hamilton 3206</li>
+                <li><i class="bi bi-geo-alt"></i> Melville, Hamilton 3206</li>
                 <li><i class="bi bi-envelope"></i> anuragr0077@gmail.com</li>
                 <li><i class="bi bi-phone"></i> +64 223 090 838</li>
                 <li><i class="bi bi-linkedin"></i> https://www.linkedin.com/in/anurag-rasal/</li>
@@ -495,7 +499,7 @@
               <h3><i class="bi bi-mortarboard me-2"></i>Education</h3>
 
               <div class="resume-item">
-                <h4>Bachelors of Applied IT </h4>
+                <h4>Bachelor of Applied IT </h4>
                 <h5>2024 - 2027</h5>
                 <p class="company"><i class="bi bi-building"></i> WINTEC</p>
                 <p>Specialised in Software Development. Expected graduation: June 2027.</p>
@@ -714,7 +718,9 @@
                 2. Replace "forms/contact.php" below with the endpoint you get
                 Messages from your visitors will then arrive in your email inbox.
               -->
-              <form action="forms/contact.php" method="post" class="php-email-form">
+              <form action="https://api.web3forms.com/submit" method="post" class="php-email-form" id="contact-form">
+                <input type="hidden" name="access_key" value="9ff739f5-db06-4444-bf31-3c3688c06eb2">
+                <input type="checkbox" name="botcheck" style="display:none">
                 <div class="row gy-4">
 
                   <div class="col-md-6">
@@ -765,7 +771,6 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -777,6 +782,38 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <script>
+  const form = document.getElementById('contact-form');
+  const loading = form.querySelector('.loading');
+  const errorBox = form.querySelector('.error-message');
+  const sent = form.querySelector('.sent-message');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    loading.classList.add('d-block');
+    errorBox.classList.remove('d-block');
+    sent.classList.remove('d-block');
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form)
+      });
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message);
+      sent.classList.add('d-block');
+      form.reset();
+    } catch (err) {
+      errorBox.textContent = err.message || 'Something went wrong. Please try again.';
+      errorBox.classList.add('d-block');
+    } finally {
+      loading.classList.remove('d-block');
+    }
+  });
+</script>
+  
 
 </body>
 
